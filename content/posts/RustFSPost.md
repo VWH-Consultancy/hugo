@@ -8,8 +8,6 @@ summary: "In this post, we will walk through creating a Node.js application that
 
 Every business that moves data around eventually needs somewhere to put it, and ETL almost always lands in the same place: object storage, because the S3 API won. This post builds the smallest version of that skill. You'll run RustFS, a local S3-compatible object store, in Docker and wire a Node.js client to it with the AWS SDK, then create, read, update, and delete objects. No AWS account required.
 
-This post walks through creating a Node.js application that communicates with a local S3-compatible storage service using RustFS.
-
 RustFS provides an S3-compatible API that allows applications to store, read, update and delete objects using the same concepts as Amazon S3.
 
 The finished project will demonstrate:
