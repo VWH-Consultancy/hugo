@@ -179,6 +179,8 @@ Key: password123
 
 These credentials were created in the Docker Compose file.
 
+![The RustFS login page with the account and key filled in](../../images/rustfs-login.png)
+
 The S3 connection details are:
 
 ```
@@ -205,6 +207,10 @@ Inside the RustFS console:
 ```
 my-bucket
 ```
+
+The new bucket appears in the list. This one already holds an object from Step 14:
+
+![The Buckets page in the RustFS console, listing my-bucket](../../images/rustfs-buckets.png)
 
 The final S3 configuration is:
 
@@ -646,6 +652,10 @@ inside:
 my-bucket
 ```
 
+You can see it in the RustFS console:
+
+![The my-bucket page in the RustFS console, listing hello.txt](../../images/rustfs-objects.png)
+
 ---
 
 # Reading an Object
@@ -752,6 +762,10 @@ Example output:
 ```
 
 The exact `LastModified`, `ETag` and `Size` values will differ. If the bucket is empty, `list` prints `undefined` because `response.Contents` does not exist.
+
+Here are all the commands run in order:
+
+![Terminal output of the upload, read, update, list and delete commands](../../images/rustfs-crud.png)
 
 ---
 

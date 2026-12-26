@@ -743,6 +743,12 @@ next to it.
 
 This confirms that the migration has been successfully applied.
 
+![Terminal output of migration:run creating the user table, then migration:show listing it as applied](../../images/typeorm-migration.png)
+
+You can also ask PostgreSQL directly what the table looks like:
+
+![The user table described by psql, with its columns, primary key and unique email constraint](../../images/typeorm-table.png)
+
 ---
 
 # 19. Create the final CRUD application
@@ -917,6 +923,10 @@ User 1 deleted
 ```
 
 The exact IDs and email values can be different.
+
+Here is a complete run:
+
+![Terminal output of the finished application inserting, querying, updating and deleting a user](../../images/typeorm-crud.png)
 
 ---
 

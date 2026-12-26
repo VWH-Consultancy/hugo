@@ -24,6 +24,8 @@ This website will serve as a blog where we’ll share project updates, technical
 
 You can browse all posts using the **Posts** link in the navigation menu.
 
+![The blog home page in the Terminal theme, with the About and Posts links under the logo](../../images/blog-home.png)
+
 Feel free to explore the site and check out our [About](/about) page to learn more about what we do. If you have any feedback or questions, don’t hesitate to reach out.
 
 _Stay tuned for more updates!_

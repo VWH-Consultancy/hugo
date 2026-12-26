@@ -224,6 +224,8 @@ demo
 
 Click **Create**.
 
+![The Keycloak Create realm dialog with the realm name set to demo](../../images/keycloak-create-realm.png)
+
 ---
 
 # Step 6 - Create a Client
@@ -253,6 +255,14 @@ Disable every other authentication flow.
 
 Click **Save**.
 
+The first page sets the client ID:
+
+![The first page of Create client, with the client ID set to node-api-client](../../images/keycloak-client-id.png)
+
+The second page turns on client authentication and leaves only service account roles ticked:
+
+![The capability page of Create client, with client authentication on and service accounts roles ticked](../../images/keycloak-client-options.png)
+
 ---
 
 # Step 7 - Copy the Client Secret
@@ -272,6 +282,8 @@ Credentials
 Copy the **Client Secret**.
 
 Keep this safe as it will be needed when requesting access tokens.
+
+![The Credentials tab for node-api-client, with the client secret hidden](../../images/keycloak-secret.png)
 
 ---
 
@@ -454,6 +466,10 @@ Expected response:
   }
 }
 ```
+
+The same checks work from a terminal without Postman. The first request is refused, and the second one has a token:
+
+![Terminal output showing a 401 without a token and a successful reply with one](../../images/secured-api-ts.png)
 
 ---
 

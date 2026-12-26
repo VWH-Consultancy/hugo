@@ -1,0 +1,9 @@
+{{- /* The theme calls this right under the title. Lists call it too, so only draw on the post's own page. */ -}}
+{{- if and (eq page .Page) (eq .Type $.Site.Params.contentTypeName) .IsPage -}}
+<canvas class="post-zdog" width="240" height="160" data-seed="{{ .File.ContentBaseName }}" aria-hidden="true"></canvas>
+<script src="{{ "js/zdog.min.js" | relURL }}" defer></script>
+<script src="{{ "js/post-zdog.js" | relURL }}" defer></script>
+{{- end -}}
+{{- with .Params.cover -}}
+<img src="{{ . | absURL }}" class="post-cover" alt="{{ $.Title | plainify }}">
+{{- end -}}
