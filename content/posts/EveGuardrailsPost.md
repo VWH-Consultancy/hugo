@@ -646,7 +646,7 @@ npm run eval
 
 ![All 12 attack evals passing in under a second](../../images/eve-evals.png)
 
-The screenshots in this post leave out eve's log lines. You'll also see it log an error for each refused tool call, which is expected here.
+The screenshots in this post add `2>/dev/null` to hide eve's log lines. Without it, you'll also see an error logged for each refused tool call, which is expected here.
 
 ---
 

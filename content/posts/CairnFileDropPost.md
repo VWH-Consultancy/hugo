@@ -320,6 +320,8 @@ curl "$(uv run drop.py share net.txt)"
 
 The shared link needs no credentials. The signature in the URL grants access to that one file until it expires.
 
+Here are the same steps run from the top folder of the example project:
+
 ![Terminal output of the three apps each storing a file, then listing and sharing them](../../images/cairn-clients.png)
 
 The files are in the console too:
