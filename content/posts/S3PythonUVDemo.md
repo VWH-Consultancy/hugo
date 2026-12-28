@@ -148,13 +148,7 @@ uv run app.py
 
 `uv run` creates the virtual environment and installs the packages if it needs to, so there is nothing to activate:
 
-```text
-Created: ['hello.txt', 'notes.txt']
-Read hello.txt: Hello from Python
-Updated hello.txt: Hello again from Python
-Deleted hello.txt: ['notes.txt']
-Deleted notes.txt: []
-```
+![Terminal output of the Python app creating two files, then reading, updating and deleting them](../../images/s3-python-uv.png)
 
 ---
 

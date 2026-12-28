@@ -87,8 +87,8 @@ Save this as `deno.json`:
 ```json
 {
   "tasks": {
-    "start": "deno run --env-file --allow-net --allow-env --allow-sys app.ts",
-    "test": "deno test --env-file --allow-net --allow-env --allow-sys"
+    "start": "deno run --no-prompt --env-file --allow-net --allow-env --allow-sys app.ts",
+    "test": "deno test --no-prompt --env-file --allow-net --allow-env --allow-sys"
   },
   "imports": {
     "@aws-sdk/client-s3": "npm:@aws-sdk/client-s3@^3",
@@ -101,6 +101,8 @@ Save this as `deno.json`:
 Deno can use npm packages directly, so this is the same AWS library a Node app would use.
 
 A Deno program can't reach the network or read your environment variables until you allow it. This one gets those two, plus `--allow-sys`, because the AWS library looks up the operating system version. It can't write files or run other programs.
+
+The library also looks for AWS settings in your home folder. This app doesn't need them, so `--no-prompt` tells Deno to refuse without stopping to ask you.
 
 ---
 
@@ -230,31 +232,7 @@ Then run it:
 deno task start
 ```
 
-```text
-Created two files
-┌───────┬─────────────┬──────┬─────────────────┐
-│ (idx) │ name        │ size │ type            │
-├───────┼─────────────┼──────┼─────────────────┤
-│     0 │ "notes.md"  │   58 │ "text/markdown" │
-│     1 │ "hello.txt" │   15 │ "text/plain"    │
-└───────┴─────────────┴──────┴─────────────────┘
-
-Read hello.txt: Hello from Deno
-
-Updated hello.txt
-┌───────┬─────────────┬──────┬─────────────────┐
-│ (idx) │ name        │ size │ type            │
-├───────┼─────────────┼──────┼─────────────────┤
-│     0 │ "hello.txt" │   66 │ "text/plain"    │
-│     1 │ "notes.md"  │   58 │ "text/markdown" │
-└───────┴─────────────┴──────┴─────────────────┘
-
-Deleted both
-┌───────┐
-│ (idx) │
-├───────┤
-└───────┘
-```
+![Terminal output of the Deno app listing two files, updating one so it becomes the largest, then deleting both](../../images/s3-deno-postgres.png)
 
 ---
 
@@ -311,7 +289,7 @@ RUN deno install
 COPY *.ts ./
 
 USER deno
-CMD ["deno", "run", "--allow-net", "--allow-env", "--allow-sys", "app.ts"]
+CMD ["deno", "run", "--no-prompt", "--allow-net", "--allow-env", "--allow-sys", "app.ts"]
 ```
 
 ```bash
